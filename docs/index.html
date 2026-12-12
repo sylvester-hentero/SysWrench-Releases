@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SysWrench — Windows Search, Diagnostics, Productivity, Media &amp; Optimizer Suite</title>
+  <meta name="description" content="Download SysWrench (formerly FastFind) for Windows 10/11 (x64) — NSIS Installer, Portable ZIP, MSI, or Scoop. Instant NTFS search, Sysinternals live suite, OCR &amp; Clipboard Pro, Scan-to-PDF, Reversible Debloat Studio, and Guided Repair." />
+  <style>
+    :root {
+      --bg: #080d17;
+      --panel: #101726;
+      --elevated: #172236;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-solid: #0284c7;
+      --accent-hover: #0369a1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(1200px 620px at 50% -130px, rgba(56, 189, 248, 0.17), transparent 65%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.30);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      text-align: center;
+      padding: 52px 0 32px;
+    }
+    .pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .pill.green {
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.30);
+    }
+    h1 {
+      margin: 0 auto 14px;
+      max-width: 840px;
+      font-size: clamp(2rem, 4.4vw, 3.05rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      margin: 0 auto 28px;
+      max-width: 740px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .upgrade-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 auto 24px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      text-align: left;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+    }
+    .upgrade-banner strong { color: #ffffff; }
+    .upgrade-banner a {
+      color: #7dd3fc;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .upgrade-banner a:hover { text-decoration: underline; }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 24px 0 18px;
+      text-align: left;
+    }
+    .dl-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .dl-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+    }
+    .dl-card.featured {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.10), var(--panel) 55%);
+    }
+    .dl-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--elevated);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+    .dl-card.featured .dl-tag {
+      background: var(--accent-solid);
+      color: #fff;
+    }
+    .dl-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .dl-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .dl-meta {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #22304a; }
+    .btn.primary {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--accent-hover); }
+
+    .checksum-bar, .scoop-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: left;
+    }
+    .checksum-bar a, .scoop-bar a {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .checksum-bar a:hover { text-decoration: underline; }
+    .scoop-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #e2e8f0;
+      background: var(--elevated);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+    h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .compare-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table.compare {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.compare th, table.compare td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.compare th {
+      background: var(--elevated);
+      color: var(--text);
+      font-weight: 700;
+    }
+    table.compare tr:last-child td { border-bottom: none; }
+    .yes { color: #34d399; font-weight: 700; }
+    .no { color: #f87171; }
+    .paid { color: #fbbf24; }
+
+    .notes-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .notice {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: #fde68a;
+    }
+    .notice strong { color: #fef3c7; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#38bdf8" stroke-width="4" fill="#0f172a"/>
+            <path d="M40.5 18.5a9.5 9.5 0 0 0-11.2 12.2L18 42a3.8 3.8 0 0 0 5.4 5.4l11.3-11.3a9.5 9.5 0 0 0 12.2-11.2l-5.2 5.2-4.6-1.4-1.4-4.6 4.8-5.6Z" fill="#e0f2fe"/>
+          </svg>
+        </div>
+        <span>SysWrench</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Suite</a>
+        <a href="#compare">Compare</a>
+        <a href="#whats-new">Release Notes</a>
+        <a href="https://github.com/sylvester-hentero/SysWrench-Releases/issues" target="_blank" rel="noopener">Report Issue</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="downloads">
+        <div class="pill-row">
+          <span class="pill" id="version-pill">Checking Latest Release…</span>
+          <span class="pill green">Windows 10 / 11 (x64) · 100% Free · Zero Ads · Zero Telemetry</span>
+        </div>
+        <h1>The Precision Windows Utility Suite — Search, Live Diagnostics, Media &amp; Repair</h1>
+        <p class="subtitle">
+          <strong>SysWrench</strong> *(formerly FastFind)* unites raw NTFS <code>$MFT</code> search, Sysinternals-class Live Diagnostics, PowerToys productivity tools, offline Media &amp; Scan-to-PDF, and 100% reversible Windows Debloat &amp; Repair in one native Rust app.
+        </p>
+
+        <div class="upgrade-banner">
+          <div>
+            <strong>Upgrading from FastFind?</strong> The SysWrench installer and v4.0.0 bridge automatically stop FastFind, preserve your settings &amp; data, migrate Explorer verbs / startup / <code>SysWrenchSvc</code> / <code>syswrench://</code> links, and remove legacy FastFind cleanly.
+          </div>
+          <a href="https://github.com/sylvester-hentero/FastFind-Releases/releases" target="_blank" rel="noopener">Legacy FastFind Releases →</a>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card featured">
+            <div>
+              <span class="dl-tag">Recommended Installer</span>
+              <h3 class="dl-title">Windows Installer (.exe)</h3>
+              <p class="dl-desc">NSIS desktop installer with Start Menu shortcut, 1-click Minisign in-app auto-updates, and automatic FastFind replacement.</p>
+              <div class="dl-meta" id="nsis-meta">SysWrench_4.0.0_x64-setup.exe</div>
+            </div>
+            <a class="btn primary" id="btn-nsis" href="https://github.com/sylvester-hentero/SysWrench-Releases/releases">
+              Download Installer (.exe)
+            </a>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <span class="dl-tag">Portable + CLI + Service</span>
+              <h3 class="dl-title">Portable (ZIP)</h3>
+              <p class="dl-desc">No installation required. Includes <strong>SysWrench.exe</strong>, <strong>sw.exe</strong> CLI, and optional <strong>syswrench-svc.exe</strong>.</p>
+              <div class="dl-meta" id="portable-meta">SysWrench-v4.0.0-Windows-x64-Portable.zip</div>
+            </div>
+            <a class="btn" id="btn-portable" href="https://github.com/sylvester-hentero/SysWrench-Releases/releases">
+              Download Portable (.zip)
+            </a>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <span class="dl-tag">Enterprise / MSI</span>
+              <h3 class="dl-title">MSI Package (.msi)</h3>
+              <p class="dl-desc">Standard Microsoft Installer package for managed machines and automated deployment.</p>
+              <div class="dl-meta" id="msi-meta">SysWrench_4.0.0_x64_en-US.msi</div>
+            </div>
+            <a class="btn" id="btn-msi" href="https://github.com/sylvester-hentero/SysWrench-Releases/releases">
+              Download MSI (.msi)
+            </a>
+          </div>
+        </div>
+
+        <div class="scoop-bar">
+          <span><strong>Install via Scoop</strong> (adds <code>SysWrench.exe</code> &amp; <code>sw.exe</code> CLI to PATH):</span>
+          <code>scoop bucket add syswrench https://github.com/sylvester-hentero/SysWrench-Releases &amp;&amp; scoop install syswrench/syswrench</code>
+        </div>
+
+        <div class="checksum-bar">
+          <span id="release-date">Checking published Windows x64 binaries…</span>
+          <span>
+            <a id="btn-checksums" href="https://github.com/sylvester-hentero/SysWrench-Releases/releases" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+            &nbsp;·&nbsp;
+            <a href="https://github.com/sylvester-hentero/SysWrench-Releases/releases" target="_blank" rel="noopener">All Releases</a>
+            &nbsp;·&nbsp;
+            <a href="https://github.com/sylvester-hentero/SysWrench-Releases/issues/new" target="_blank" rel="noopener">Feedback</a>
+          </span>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Everything You Need in One Native Rust Suite</h2>
+        <div class="feature-grid">
+          <div class="card">
+            <h3>Instant NTFS Search &amp; Disk Treemap</h3>
+            <p>Direct <code>$MFT</code> indexing + live USN updates, full-text PDF/Office search, Space Quick Look, F2 Batch Rename, 60 fps Disk Usage Treemap, duplicate finder, and <code>sw.exe</code> CLI.</p>
+          </div>
+          <div class="card">
+            <h3>Sysinternals Live Suite</h3>
+            <p>Virtualized Process Explorer Pro ("Why is my PC slow right now?"), Live Network Monitor &amp; reversible Windows Firewall blocker, SetupDi USB Ghost Inspector, Wi-Fi/LAN Doctor, and SMART Disk Health Pro.</p>
+          </div>
+          <div class="card">
+            <h3>Native Productivity Suite</h3>
+            <p>DPAPI-encrypted Clipboard History &amp; Pinboard (<code>Win+Shift+V</code>), Capture/Annotate/Offline WinRT OCR &amp; QR, 8x Color Loupe &amp; Ruler, Keep-Awake, Env/PATH Studio, NTFS Link Manager, and Hosts Editor.</p>
+          </div>
+          <div class="card">
+            <h3>Offline Media &amp; Scan to PDF</h3>
+            <p>Batch Image Converter (JPEG/PNG/WebP/ICO + WIC HEIC/AVIF), Offline PDF merge/split/rotate/compress, native USB &amp; Wi-Fi Scanner-to-Searchable-PDF via OCR, Hash Verifier, Safe Archive Studio, and <code>.swsplit.json</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Fresh PC Kit, Debloat &amp; Repair</h3>
+            <p>Curated 60-app <code>.swkit</code> installer, journaled Reversible Debloat Studio with Restore Points, <code>.swmigrate</code> bundles (Wi-Fi keys stripped), Windows Update Pause/KB hide, Guided <code>sfc</code>/DISM Repair, and 80+ Cleaners.</p>
+          </div>
+          <div class="card">
+            <h3>Tool Hub, Autopilot &amp; Fleet</h3>
+            <p>7-workspace Tool Hub, <code>Ctrl+K</code> Command Palette, <code>syswrench://</code> deep links, Diagnostics Pro, <code>winapp2.ini</code> &amp; <code>*.swrules.json</code> SDK, offline <code>.swreport</code> Fleet Dashboard, and optional <code>SysWrenchSvc</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare">
+        <h2>Why SysWrench Replaces Dozens of Fragmented Tools</h2>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>SysWrench v4.0</th>
+                <th>CCleaner Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Price &amp; Telemetry</td>
+                <td class="yes">100% Free · Zero Ads · Zero Telemetry</td>
+                <td class="paid">Subscription upsells &amp; telemetry</td>
+              </tr>
+              <tr>
+                <td>Instant NTFS <code>$MFT</code> Search + Treemap + Undelete</td>
+                <td class="yes">Built-in (sub-20ms)</td>
+                <td class="no">Separate paid apps (Recuva, etc.)</td>
+              </tr>
+              <tr>
+                <td>Process Explorer, Live Net &amp; 1-Click App Firewall</td>
+                <td class="yes">Built-in (zero-driver)</td>
+                <td class="no">Not included</td>
+              </tr>
+              <tr>
+                <td>Clipboard Pro, Offline OCR, Scan-to-PDF &amp; PDF Toolkit</td>
+                <td class="yes">100% Offline Built-in</td>
+                <td class="no">Not included</td>
+              </tr>
+              <tr>
+                <td>Journaled Reversible Debloat Studio &amp; Fresh PC Kit</td>
+                <td class="yes">Built-in with Restore Points &amp; 1-click Undo</td>
+                <td class="no">Not included</td>
+              </tr>
+              <tr>
+                <td>Guided SFC / DISM / Windows Update &amp; DNS Switcher</td>
+                <td class="yes">Built-in with auto-backups &amp; Restore Points</td>
+                <td class="no">Not included</td>
+              </tr>
+              <tr>
+                <td>Offline Smart Advisor &amp; Multi-PC <code>.swreport</code> Bundles</td>
+                <td class="yes">100% local &amp; shareable</td>
+                <td class="paid">Cloud / paid tier</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="whats-new">
+        <h2 id="notes-heading">Latest Release Notes</h2>
+        <div class="notes-box" id="release-notes">Checking GitHub Releases…</div>
+      </section>
+
+      <section>
+        <div class="notice">
+          <strong>SmartScreen &amp; Administrator Tip:</strong>
+          Releases include cryptographic <strong>Minisign Ed25519</strong> signatures for verified in-app updates. If Windows Defender SmartScreen shows <em>"Windows protected your PC"</em> on first launch, verify the hash in <code>SHA256SUMS.txt</code> and click <strong>More info → Run anyway</strong>. Install the optional <code>SysWrenchSvc</code> background service inside SysWrench to eliminate UAC prompts on future launches.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 SysWrench · Official Windows x64 Binary Releases</span>
+      <span>Auto-synced with published releases · <a href="https://github.com/sylvester-hentero/SysWrench-Releases/issues" target="_blank" rel="noopener">Feedback &amp; Bug Reports</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (async function loadLatestRelease() {
+      const API = "https://api.github.com/repos/sylvester-hentero/SysWrench-Releases/releases/latest";
+      const RELEASES_URL = "https://github.com/sylvester-hentero/SysWrench-Releases/releases";
+      const fmtMb = (bytes) => (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      try {
+        const res = await fetch(API, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rel = await res.json();
+        const tag = rel.tag_name || "v4.0.0";
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+
+        document.getElementById("version-pill").textContent = "Latest: " + tag;
+        document.getElementById("notes-heading").textContent = "What's New in " + tag;
+        if (rel.published_at) {
+          const dt = new Date(rel.published_at).toLocaleDateString(undefined, {
+            year: "numeric", month: "short", day: "numeric"
+          });
+          document.getElementById("release-date").textContent =
+            "Published: " + dt + " (" + tag + ") · Minisign signed in-app auto-updates active";
+        }
+
+        const bindAsset = (pred, btnId, metaId) => {
+          const a = assets.find((x) => pred((x.name || "").toLowerCase()));
+          if (!a) return;
+          const btn = document.getElementById(btnId);
+          if (btn) btn.href = a.browser_download_url;
+          if (metaId) {
+            const meta = document.getElementById(metaId);
+            if (meta) meta.textContent = a.name + " · " + fmtMb(a.size || 0);
+          }
+        };
+
+        bindAsset((n) => n.includes("portable") && n.endsWith(".zip"), "btn-portable", "portable-meta");
+        bindAsset((n) => n.endsWith("-setup.exe"), "btn-nsis", "nsis-meta");
+        bindAsset((n) => n.endsWith(".msi"), "btn-msi", "msi-meta");
+        bindAsset((n) => n === "sha256sums.txt", "btn-checksums", null);
+
+        const notesEl = document.getElementById("release-notes");
+        notesEl.textContent = (rel.body || "No release notes provided.").trim();
+      } catch (_err) {
+        document.getElementById("version-pill").textContent = "Pending First Release (v4.0.0)";
+        document.getElementById("release-date").textContent =
+          "Pending initial v4.0.0 publish · Buttons link to SysWrench Releases once tag v4.0.0 is built";
+        document.getElementById("nsis-meta").textContent = "Pending release · SysWrench_4.0.0_x64-setup.exe";
+        document.getElementById("portable-meta").textContent = "Pending release · SysWrench-v4.0.0-Windows-x64-Portable.zip";
+        document.getElementById("msi-meta").textContent = "Pending release · SysWrench_4.0.0_x64_en-US.msi";
+        for (const id of ["btn-nsis", "btn-portable", "btn-msi", "btn-checksums"]) {
+          const el = document.getElementById(id);
+          if (el) el.href = RELEASES_URL;
+        }
+        document.getElementById("release-notes").textContent =
+          "SysWrench v4.0.0 (Rebranded from FastFind v3.5.2) is prepared and awaiting signed Windows CI build & tag release.\n\n" +
+          "When v4.0.0 publishes:\n" +
+          "• Direct download buttons above and Scoop/WinGet manifests activate automatically.\n" +
+          "• Existing FastFind v3.x users receive an automatic in-place upgrade bridge preserving settings, index data, Explorer verbs, and shortcuts.\n\n" +
+          "Looking for the previous v3.5.2 FastFind release right now? Visit https://github.com/sylvester-hentero/FastFind-Releases/releases";
+      }
+    })();
+  </script>
+</body>
+</html>
