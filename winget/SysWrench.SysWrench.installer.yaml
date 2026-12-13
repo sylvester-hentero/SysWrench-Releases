@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 PackageIdentifier: SysWrench.SysWrench
-PackageVersion: 4.0.2
+PackageVersion: 4.0.3
 Platform:
   - Windows.Desktop
 MinimumOSVersion: 10.0.19041.0
@@ -12,12 +12,12 @@ Installers:
   - Architecture: x64
     InstallerType: nullsoft
     Scope: user
-    InstallerUrl: https://github.com/sylvester-hentero/SysWrench-Releases/releases/download/v4.0.2/SysWrench_4.0.2_x64-setup.exe
-    InstallerSha256: 15E65CF9B55E3BC12DE1B2D30ECC24225161F00D0ACA3F734BD63915C624D65E
+    InstallerUrl: https://github.com/sylvester-hentero/SysWrench-Releases/releases/download/v4.0.3/SysWrench_4.0.3_x64-setup.exe
+    InstallerSha256: 6B361E897F375765664FC0817AC6B71700122C5BC6CE4932DDFDA48DA15558C4
   - Architecture: x64
     InstallerType: msi
     Scope: machine
-    InstallerUrl: https://github.com/sylvester-hentero/SysWrench-Releases/releases/download/v4.0.2/SysWrench_4.0.2_x64_en-US.msi
-    InstallerSha256: DFFA7DEB0DC7F3374ACFBB1B63A7CF4E37B5604DEC09E55904AA98E4F8564E86
+    InstallerUrl: https://github.com/sylvester-hentero/SysWrench-Releases/releases/download/v4.0.3/SysWrench_4.0.3_x64_en-US.msi
+    InstallerSha256: BFDE8CAB3FECE98FAB6A43C63475B463309B58E7658F2385F16921F5C56F755A
 ManifestType: installer
 ManifestVersion: 1.6.0
