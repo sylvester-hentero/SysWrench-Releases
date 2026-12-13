@@ -1,12 +1,12 @@
 {
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Windows power utility: NTFS $MFT file search, Disk Usage treemap, Duplicate Finder, Undelete, Live Diagnostics & PC Optimizer with companion sw CLI.",
   "homepage": "https://sylvester-hentero.github.io/SysWrench-Releases/",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/sylvester-hentero/SysWrench-Releases/releases/download/v4.0.0/SysWrench-v4.0.0-Windows-x64-Portable.zip",
-      "hash": "4530cf59e5a8d394729f780b971c285b43ae42d21944f08f9c68e1f7f00e6ff3"
+      "url": "https://github.com/sylvester-hentero/SysWrench-Releases/releases/download/v4.0.1/SysWrench-v4.0.1-Windows-x64-Portable.zip",
+      "hash": "8e323e507994759f0992f11bcdadf2173636b0a7ca405e91e08ae739265eb4e1"
     }
   },
   "bin": [
