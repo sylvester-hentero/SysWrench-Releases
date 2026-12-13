@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: SysWrench.SysWrench
+PackageVersion: 4.0.0
+PackageLocale: en-US
+Publisher: SysWrench Contributors
+PublisherUrl: https://sylvester-hentero.github.io/SysWrench-Releases/
+PackageName: SysWrench
+PackageUrl: https://sylvester-hentero.github.io/SysWrench-Releases/
+License: MIT
+ShortDescription: Windows power utility with NTFS file search, Disk Usage treemap, Duplicate Finder, Undelete, Live Diagnostics & PC Optimizer.
+Tags:
+  - windows-utility
+  - search
+  - ntfs
+  - disk-usage
+  - cleaner
+  - optimizer
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
