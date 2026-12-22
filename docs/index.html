@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SysWrench — Windows Search, Diagnostics, Productivity, Media &amp; Optimizer Suite</title>
-  <meta name="description" content="Download SysWrench (formerly FastFind) for Windows 10/11 (x64) — NSIS Installer, Portable ZIP, MSI, or Scoop. Instant NTFS search, Sysinternals live suite, OCR &amp; Clipboard Pro, Scan-to-PDF, Reversible Debloat Studio, and Guided Repair." />
+  <meta name="description" content="Download SysWrench for Windows 10/11 (x64) — NSIS Installer, Portable ZIP, MSI, or Scoop. Instant NTFS search, Sysinternals live suite, OCR &amp; Clipboard Pro, Scan-to-PDF, Reversible Debloat Studio, and Guided Repair." />
   <style>
     :root {
       --bg: #080d17;
@@ -113,29 +113,6 @@
       color: var(--muted);
       font-size: 1.05rem;
     }
-
-    .upgrade-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin: 0 auto 24px;
-      padding: 15px 20px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      text-align: left;
-      font-size: 0.9rem;
-      color: #e0f2fe;
-    }
-    .upgrade-banner strong { color: #ffffff; }
-    .upgrade-banner a {
-      color: #7dd3fc;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .upgrade-banner a:hover { text-decoration: underline; }
 
     .download-grid {
       display: grid;
@@ -374,22 +351,15 @@
         </div>
         <h1>The Precision Windows Utility Suite — Search, Live Diagnostics, Media &amp; Repair</h1>
         <p class="subtitle">
-          <strong>SysWrench</strong> *(formerly FastFind)* unites raw NTFS <code>$MFT</code> search, Sysinternals-class Live Diagnostics, PowerToys productivity tools, offline Media &amp; Scan-to-PDF, and 100% reversible Windows Debloat &amp; Repair in one native Rust app.
+          <strong>SysWrench</strong> unites raw NTFS <code>$MFT</code> search, Sysinternals-class Live Diagnostics, PowerToys productivity tools, offline Media &amp; Scan-to-PDF, and 100% reversible Windows Debloat &amp; Repair in one native Rust app.
         </p>
-
-        <div class="upgrade-banner">
-          <div>
-            <strong>Upgrading from FastFind?</strong> The SysWrench installer and v4.0.0 bridge automatically stop FastFind, preserve your settings &amp; data, migrate Explorer verbs / startup / <code>SysWrenchSvc</code> / <code>syswrench://</code> links, and remove legacy FastFind cleanly.
-          </div>
-          <a href="https://github.com/sylvester-hentero/FastFind-Releases/releases" target="_blank" rel="noopener">Legacy FastFind Releases →</a>
-        </div>
 
         <div class="download-grid">
           <div class="dl-card featured">
             <div>
               <span class="dl-tag">Recommended Installer</span>
               <h3 class="dl-title">Windows Installer (.exe)</h3>
-              <p class="dl-desc">NSIS desktop installer with Start Menu shortcut, 1-click Minisign in-app auto-updates, and automatic FastFind replacement.</p>
+              <p class="dl-desc">NSIS desktop installer with Start Menu shortcut and 1-click Minisign in-app auto-updates.</p>
               <div class="dl-meta" id="nsis-meta">SysWrench_4.0.0_x64-setup.exe</div>
             </div>
             <a class="btn primary" id="btn-nsis" href="https://github.com/sylvester-hentero/SysWrench-Releases/releases">
@@ -592,11 +562,9 @@
           if (el) el.href = RELEASES_URL;
         }
         document.getElementById("release-notes").textContent =
-          "SysWrench v4.0.0 (Rebranded from FastFind v3.5.2) is prepared and awaiting signed Windows CI build & tag release.\n\n" +
+          "SysWrench v4.0.0 is prepared and awaiting signed Windows CI build & tag release.\n\n" +
           "When v4.0.0 publishes:\n" +
-          "• Direct download buttons above and Scoop/WinGet manifests activate automatically.\n" +
-          "• Existing FastFind v3.x users receive an automatic in-place upgrade bridge preserving settings, index data, Explorer verbs, and shortcuts.\n\n" +
-          "Looking for the previous v3.5.2 FastFind release right now? Visit https://github.com/sylvester-hentero/FastFind-Releases/releases";
+          "• Direct download buttons above and Scoop/WinGet manifests activate automatically.";
       }
     })();
   </script>
